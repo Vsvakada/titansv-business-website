@@ -1,0 +1,36 @@
+# TitanSV LLC website
+
+A lightweight static website for Cloudflare Pages. No build framework, paid dependency, server, or API token is required for this initial version.
+
+## Files
+- `index.html`: homepage and service overview
+- `styles.css`: responsive styling
+- `script.js`: mobile navigation and email-based inquiry form
+- `privacy.html`, `terms.html`: starter privacy notice and disclosures
+- `assets/favicon.svg`: site icon
+
+## Upload to GitHub
+1. Open `https://github.com/Vsvakada/titansv-business-website`.
+2. Select **Add file → Upload files**.
+3. Upload the contents of this ZIP (the files and folders inside it, not the ZIP file itself).
+4. Commit to the `main` branch.
+
+## Deploy with Cloudflare Pages
+1. In the correct Cloudflare account, open **Workers & Pages → Create application → Pages → Connect to Git**.
+2. Select `Vsvakada/titansv-business-website` and branch `main`.
+3. Choose **None** for framework preset.
+4. Leave build command blank if allowed. If the form requires a command, use `exit 0`.
+5. Set build output directory to `.` (a single dot, meaning repository root).
+6. Deploy and test the generated `*.pages.dev` URL.
+
+Do not use `npx wrangler deploy` for this static Pages project. Do not change domain DNS or remove the old live site until the new Pages URL is tested and approved.
+
+## Contact form
+The current form uses `mailto:vsvakada@titansv.com`. It opens the visitor's email application and does not store leads or send data to HubSpot. A secure server-side integration can be added later using a Cloudflare Pages Function and a secret stored in Cloudflare, never in GitHub source code.
+
+## Before going live
+- Verify business contact details and all licensing statements.
+- Confirm current pricing and scope for estate-planning packages before publishing a price.
+- Test the form, mobile layout, privacy and terms pages.
+- Add verified Telugu and Hindi translations before advertising multilingual support. The current page lists those languages as contact languages but is written in English.
+- Obtain appropriate legal/compliance review for insurance, financial services, privacy and state-specific disclosures.
