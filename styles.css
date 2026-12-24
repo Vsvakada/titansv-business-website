@@ -73,3 +73,19 @@
 .photo-carousel .carousel-prev{left:16px}.photo-carousel .carousel-next{right:16px}
 .photo-carousel .carousel-dot:focus-visible,.photo-carousel .carousel-arrow:focus-visible{outline:3px solid #f2d99f;outline-offset:4px}
 @media(max-width:520px){.photo-carousel .carousel-arrow{width:35px;height:35px;font-size:25px}.photo-carousel .carousel-prev{left:10px}.photo-carousel .carousel-next{right:10px}}
+
+
+/* Service cards with clear, full-width photography */
+.service-grid{align-items:stretch;gap:24px}
+.service-card{padding:0;min-height:0;overflow:hidden;border:1px solid #e4e7ec;border-radius:5px;background:#fff;display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.service-card:hover{transform:translateY(-6px);border-color:#d2b36f;box-shadow:0 18px 38px rgba(16,29,53,.13)}
+.service-photo{display:block;width:100%;height:178px;object-fit:cover;object-position:center;transition:transform .65s ease;flex:none}
+.service-card:hover .service-photo{transform:scale(1.045)}
+.service-card-content{padding:23px 25px 25px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.service-card .service-icon{width:42px;height:42px;font-size:22px;margin:0 0 14px}
+.service-card h3{font-size:20px;line-height:1.25;min-height:50px;margin:0 0 8px}
+.service-card p{font-size:13px;line-height:1.65;min-height:66px;margin:0 0 17px}
+.service-card a{margin-top:auto;padding-top:2px}
+@media(max-width:800px){.service-photo{height:155px}.service-card-content{padding:19px 19px 21px}.service-card h3{font-size:18px}}
+@media(max-width:520px){.service-grid{gap:18px}.service-photo{height:190px}.service-card-content{padding:22px}.service-card h3{min-height:0}.service-card p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.service-card,.service-photo{transition:none!important}}
