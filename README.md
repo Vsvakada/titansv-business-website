@@ -13,17 +13,17 @@ A lightweight static website for Cloudflare Pages. No build framework, paid depe
 1. Open `https://github.com/Vsvakada/titansv-business-website`.
 2. Select **Add file → Upload files**.
 3. Upload the contents of this ZIP (the files and folders inside it, not the ZIP file itself).
-4. Commit to the `main` branch.
+4. Commit website changes to the `website-redesign` branch for review. Do not merge into `main` until the preview is approved.
 
 ## Deploy with Cloudflare Pages
 1. In the correct Cloudflare account, open **Workers & Pages → Create application → Pages → Connect to Git**.
-2. Select `Vsvakada/titansv-business-website` and branch `main`.
+2. Select `Vsvakada/titansv-business-website` and branch `website-redesign` for a separate preview deployment.
 3. Choose **None** for framework preset.
 4. Leave build command blank if allowed. If the form requires a command, use `exit 0`.
 5. Set build output directory to `.` (a single dot, meaning repository root).
 6. Deploy and test the generated `*.pages.dev` URL.
 
-Do not use `npx wrangler deploy` for this static Pages project. Do not change domain DNS or remove the old live site until the new Pages URL is tested and approved.
+Do not use `npx wrangler deploy` for this static Pages project. Do not change domain DNS, merge into `main`, or remove the old live site until the preview is tested and explicitly approved.
 
 ## Contact form
 The current form uses `mailto:vsvakada@titansv.com`. It opens the visitor's email application and does not store leads or send data to HubSpot. A secure server-side integration can be added later using a Cloudflare Pages Function and a secret stored in Cloudflare, never in GitHub source code.
