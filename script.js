@@ -38,3 +38,35 @@ if(form){
     window.location.href='mailto:vsvakada@titansv.com?subject='+subject+'&body='+body;
   });
 }
+
+// Accessible automatic photo transitions with manual dot controls.
+const carousel=document.querySelector('#hero-carousel');
+if(carousel){
+  const slides=[...carousel.querySelectorAll('.photo-slide')];
+  const dots=[...carousel.querySelectorAll('.carousel-dot')];
+  let current=0;
+  let intervalId;
+  const showSlide=(index)=>{
+    current=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>{
+      const active=i===current;
+      slide.classList.toggle('active',active);
+      slide.setAttribute('aria-hidden',String(!active));
+      if(i===current) slide.querySelector('img').loading='eager';
+    });
+    dots.forEach((dot,i)=>{
+      const active=i===current;
+      dot.classList.toggle('active',active);
+      dot.setAttribute('aria-pressed',String(active));
+    });
+  };
+  const stop=()=>{if(intervalId) window.clearInterval(intervalId);};
+  const start=()=>{stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) intervalId=window.setInterval(()=>showSlide(current+1),6000);};
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{showSlide(i);start();}));
+  carousel.addEventListener('mouseenter',stop);
+  carousel.addEventListener('mouseleave',start);
+  carousel.addEventListener('focusin',stop);
+  carousel.addEventListener('focusout',start);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  start();
+}
