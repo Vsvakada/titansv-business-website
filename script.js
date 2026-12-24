@@ -1,6 +1,7 @@
 const toggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#nav');
 if(toggle&&nav){
+  toggle.setAttribute('aria-controls','nav');
   toggle.addEventListener('click',()=>{
     const open=nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded',String(open));
@@ -9,6 +10,13 @@ if(toggle&&nav){
     nav.classList.remove('open');
     toggle.setAttribute('aria-expanded','false');
   }));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&nav.classList.contains('open')){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.focus();
+    }
+  });
 }
 const year=document.querySelector('#year');
 if(year) year.textContent=String(new Date().getFullYear());
@@ -25,8 +33,8 @@ if(form){
       'Interest: '+(data.get('interest')||'')+'\n\n'+
       'Message:\n'+(data.get('message')||'Not provided')
     );
-    window.location.href='mailto:vsvakada@titansv.com?subject='+subject+'&body='+body;
     const note=document.querySelector('#form-note');
-    if(note) note.textContent='Your email application should open with your inquiry. Please send the email to complete your request.';
+    if(note) note.textContent='Opening your email application. Review the message and send it to complete your inquiry.';
+    window.location.href='mailto:vsvakada@titansv.com?subject='+subject+'&body='+body;
   });
 }
