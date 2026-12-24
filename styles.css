@@ -4,3 +4,24 @@
 @media(max-width:520px){.hero h1{font-size:43px}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.service-grid{grid-template-columns:1fr}.section-heading h2,.about-copy h2,.contact-copy h2{font-size:36px}.contact-form{padding:24px}.footer-main{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
 
 .skip-link{position:absolute;left:12px;top:-60px;background:#fff;color:var(--navy);padding:12px 16px;z-index:100;font-weight:700}.skip-link:focus{top:12px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Subtle motion accents */
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;left:-190px;top:-230px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.17),rgba(201,164,92,0) 68%);animation:ambient-drift 13s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:4%;bottom:-250px;border-radius:50%;background:radial-gradient(circle,rgba(101,139,184,.18),rgba(101,139,184,0) 70%);animation:ambient-drift 16s ease-in-out infinite alternate-reverse}
+.hero-panel:before{content:"";position:absolute;inset:-45%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.075) 50%,transparent 58%);transform:translateX(-55%) rotate(12deg);animation:soft-sheen 9s ease-in-out infinite}
+.orbit-one{animation:orbit-spin 34s linear infinite}
+.orbit-two{animation:orbit-spin 26s linear infinite reverse;border-style:dashed}
+.panel-symbol{animation:symbol-float 4s ease-in-out infinite}
+.gold-line{position:relative;overflow:hidden}
+.gold-line:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-120%);animation:line-glint 5s ease-in-out infinite}
+.service-card{will-change:transform}
+.service-card:hover{box-shadow:0 14px 32px rgba(16,29,53,.08)}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes symbol-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ambient-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(38px,24px,0) scale(1.12)}}
+@keyframes soft-sheen{0%,58%{transform:translateX(-55%) rotate(12deg)}85%,100%{transform:translateX(55%) rotate(12deg)}}
+@keyframes line-glint{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
