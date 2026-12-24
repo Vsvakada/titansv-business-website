@@ -65,3 +65,11 @@
 @media(max-width:800px){.hero-panel.photo-carousel{height:370px}.photo-about{min-height:320px}}
 @media(max-width:520px){.hero-panel.photo-carousel{height:320px}.photo-message{left:20px;bottom:54px}.carousel-dots{left:20px}}
 @media(prefers-reduced-motion:reduce){.photo-slide,.photo-slide img,.photo-about>img,.carousel-dot{transition:none!important}}
+
+
+/* Carousel navigation controls */
+.photo-carousel .carousel-arrow{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(13,28,48,.48);color:#fff;font:300 30px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(5px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.photo-carousel .carousel-arrow:hover{background:rgba(201,164,92,.94);border-color:#e8cb91;color:#101d35;transform:translateY(-50%) scale(1.06)}
+.photo-carousel .carousel-prev{left:16px}.photo-carousel .carousel-next{right:16px}
+.photo-carousel .carousel-dot:focus-visible,.photo-carousel .carousel-arrow:focus-visible{outline:3px solid #f2d99f;outline-offset:4px}
+@media(max-width:520px){.photo-carousel .carousel-arrow{width:35px;height:35px;font-size:25px}.photo-carousel .carousel-prev{left:10px}.photo-carousel .carousel-next{right:10px}}
