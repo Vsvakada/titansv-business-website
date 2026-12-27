@@ -26,7 +26,12 @@ A lightweight static website for Cloudflare Pages. No build framework, paid depe
 Do not use `npx wrangler deploy` for this static Pages project. Do not change domain DNS or remove the old live site until the new Pages URL is tested and approved.
 
 ## Contact form
-The current form uses `mailto:vsvakada@titansv.com`. It opens the visitor's email application and does not store leads or send data to HubSpot. A secure server-side integration can be added later using a Cloudflare Pages Function and a secret stored in Cloudflare, never in GitHub source code.
+The form posts to `functions/api/lead.js`, which emails each lead through Resend.
+1. Create a Resend account and verify titansv.com (it gives you DNS records to add).
+2. In Cloudflare Pages settings add `RESEND_API_KEY` (secret), `LEAD_FROM` (e.g. `TitanSV Website <leads@titansv.com>`) and `LEAD_TO`.
+3. Redeploy, submit a test lead and confirm it arrives.
+
+Deploy from Git (functions do not run from a dashboard drag-and-drop upload). Keep the `functions` folder at the repository root.
 
 ## Before going live
 - Verify business contact details and all licensing statements.
